@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <title>Alarm Clock</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <meta name="description" content="Set the perfect wake-up time with our free online alarm clock. Enjoy customizable sounds, reliable alerts, and precise timing to boost your daily routine.">
+    <link rel="preload" href="./assets/fonts/inter-v12-latin-regular.woff2" as="font" crossorigin type="font/woff2">
+    <link rel="preload" href="./assets/fonts/inter-v12-latin-500.woff2" as="font" crossorigin type="font/woff2">
+    <link rel="preload" href="./assets/fonts/inter-v12-latin-600.woff2" as="font" crossorigin type="font/woff2">
+    <link rel="preload" href="./assets/fonts/inter-v12-latin-800.woff2" as="font" crossorigin type="font/woff2">
+    <script type="text/javascript">
+        window._ = document.getElementById.bind(document);
+        window.$ = document.querySelector.bind(document);
+        window.$$ = document.querySelectorAll.bind(document);
+        window.defaultSystem = "imperial";
+        localStorage.setItem("theme", "light");
+    </script>
+    <link rel="stylesheet" href="./assets/css/main.min.css" />
+    <script src="./assets/js/all-calculators.js" defer></script>
+</head>
+<body style="background-color: transparent !important; min-height: 0 !important">
+
+<div style="width: 100%;">
+    <div style="width:350px;float:left;padding: 15px;">
+        <div class="calculator-settings">
+            <div class="calculator-setting" id="calculator_form">
+                <div class="calculator-content col">
+                	<div class="input-wrapper row">
+                		<label class="input col timer,stopwatch  ">
+                			<p class="input__title">Hours</p>
+                			<div class="input-field row">
+                				<input type="text" class="input-field__input" placeholder=""  id="hours" value="00"  />
+                			</div>
+                		
+                		
+                			<div class="input-hints row">
+                					<button class="input-hints__hint" onclick="setValue('hours', '0')">0</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('hours', '1')">1</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('hours', '3')">3</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('hours', '5')">5</button>
+                			</div>
+                		</label>		<label class="input col timer,stopwatch  ">
+                			<p class="input__title">Minutes</p>
+                			<div class="input-field row">
+                				<input type="text" class="input-field__input" placeholder=""  id="minutes" value="00"  />
+                			</div>
+                		
+                		
+                			<div class="input-hints row">
+                					<button class="input-hints__hint" onclick="setValue('minutes', '0')">0</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('minutes', '30')">30</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('minutes', '15')">15</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('minutes', '45')">45</button>
+                			</div>
+                		</label>		<label class="input col timer,stopwatch  ">
+                			<p class="input__title">Seconds</p>
+                			<div class="input-field row">
+                				<input type="text" class="input-field__input" placeholder=""  id="seconds" value="00"  />
+                			</div>
+                		
+                		
+                			<div class="input-hints row">
+                					<button class="input-hints__hint" onclick="setValue('seconds', '0')">0</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('seconds', '30')">30</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('seconds', '15')">15</button>
+                					<span class="input-hints__hint input-hints__hint--comma">,</span>
+                					<button class="input-hints__hint" onclick="setValue('seconds', '45')">45</button>
+                			</div>
+                		</label>	</div>
+                	<div class="input-wrapper row">
+                		<label class="input col timer,stopwatch" style="">
+                			<p class="input__title">When Timer Ends</p>
+                			<div class="dropdown-wrapper">
+                				<div class="input-field row " tabindex="0">
+                					<select class="input-field__text" onchange="toggleRelatedInputs(this)" id="sound">
+                							<option value="Notification Sound" >
+                							Notification Sound
+                							</option>
+                							<option value="SMS Beeps" >
+                							SMS Beeps
+                							</option>
+                							<option value="Vibes 1" >
+                							Vibes 1
+                							</option>
+                							<option value="Vibes 2" >
+                							Vibes 2
+                							</option>
+                							<option value="Alarm 1" >
+                							Alarm 1
+                							</option>
+                							<option value="Alarm 2" >
+                							Alarm 2
+                							</option>
+                					</select>
+                				</div>
+                			</div>
+                		</label>
+                		<button type="button" onclick="playSound()" class="input col" style="max-width: 38px;">
+                			<div class="input-field input-field--gray row" style="padding-left: 0; padding-right: 0;">
+                				<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto;">
+                					<path d="M17.1953 9.46879L5.95312 2.59379C5.85849 2.53542 5.74999 2.50334 5.63882 2.50089C5.52765 2.49843 5.41784 2.52567 5.32071 2.57981C5.22359 2.63394 5.14266 2.71301 5.08628 2.80886C5.02991 2.9047 5.00012 3.01385 5 3.12504V16.875C5.00012 16.9862 5.02991 17.0954 5.08628 17.1912C5.14266 17.2871 5.22359 17.3661 5.32071 17.4203C5.41784 17.4744 5.52765 17.5017 5.63882 17.4992C5.74999 17.4967 5.85849 17.4647 5.95312 17.4063L17.1953 10.5313C17.2876 10.4767 17.3641 10.399 17.4173 10.3058C17.4704 10.2127 17.4983 10.1073 17.4983 10C17.4983 9.8928 17.4704 9.7874 17.4173 9.69425C17.3641 9.60109 17.2876 9.52338 17.1953 9.46879Z" fill="#9CA3AF"/>
+                				</svg>
+                			</div>
+                		</button>
+                	</div>
+                </div>
+                
+                <div class="calculator-content calculator-content--gray calculator-content--footer calculator-content--small row  "
+                	>
+                
+                
+                
+                
+                
+                	<button class="button button--primary  ml-auto "
+                		onclick="calculate(this); animateElements();" data-action="calculate"
+                		id="action-button">Set Alarm</button>
+                </div>
+                
+                
+                
+                
+                
+                
+                <script type="text/javascript" src="./assets/js/calculator.js" defer></script>
+            </div>
+        </div>
+    </div>
+    <div style="float:left;padding: 15px; overflow: scroll;">
+        <div class="calculator-result calculator-result--error col" id="error-box">
+        	<div class="row">
+        		<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        	<path fill-rule="evenodd" clip-rule="evenodd" d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM8.70711
+        						7.29289C8.31658 6.90237 7.68342 6.90237 7.29289 7.29289C6.90237 7.68342 6.90237 8.31658 7.29289 8.70711L8.58579 10L7.29289 11.2929C6.90237 11.6834 6.90237 12.3166 7.29289
+        						12.7071C7.68342 13.0976 8.31658 13.0976 8.70711 12.7071L10 11.4142L11.2929 12.7071C11.6834 13.0976 12.3166 13.0976 12.7071 12.7071C13.0976 12.3166 13.0976 11.6834 12.7071
+        						11.2929L11.4142 10L12.7071 8.70711C13.0976 8.31658 13.0976 7.68342 12.7071 7.29289C12.3166 6.90237 11.6834 6.90237 11.2929 7.29289L10 8.58579L8.70711 7.29289Z" fill="#F87171" class="dark:fill-red-200"></path>
+        </svg>
+        		<p class="calculator-error__title">There was an error with your calculation.</p>
+        	</div>
+        	<div class="col" id="error-list"></div>
+        </div>        <span id="calculator_result"><div class="calculator-result col">
+	<div class="table-cell table-cell--legend col">
+		<p class="result-text result-text--flex medium text-center" id="timer-date">01 January 2023, Wed</p>
+		<div class="result-timer__line"></div>
+		<p class="result-timer"><span id="timer-last">00:00:01</span> <sub id="hours-label">AM</sub></p>
+		<p class="result-text result-text--flex result-text--darker medium text-center"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<path d="M10.5 18.8125C14.297 18.8125 17.375 15.7345 17.375 11.9375C17.375 8.14054 14.297 5.0625 10.5 5.0625C6.70304 5.0625 3.625 8.14054 3.625 11.9375C3.625 15.7345 6.70304 18.8125 10.5 18.8125Z" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M10.5 11.9375L13.1484 9.28906" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M8.625 1.9375H12.375" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg><span id="timer">00:59:59</span></p>
+	</div>
+</div>
+
+<div class="calculator-result col">
+	<div class="result-table__wrapper">
+		<table class="result-table result-table--white result-table--small result-table--grid result-table--fully">
+			<thead>
+			<tr>
+				<th colspan="3" class="table-cell table-cell--timer">Set the alarm for the specified time</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 0)">12:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 8)">8:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 16)">4:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 1)">1:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 9)">9:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 17)">5:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 2)">2:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 10)">10:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 18)">6:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 3)">3:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 11)">11:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 19)">7:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 4)">4:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 12)">12:00 PM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 20)">8:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 5)">5:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 13)">1:00 PM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 21)">9:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 6)">6:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 14)">2:00 PM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 22)">10:00 PM</a>
+				</td>
+			</tr>
+			<tr>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 7)">7:00 AM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 15)">3:00 PM</a>
+				</td>
+				<td class="regular-text medium">
+					<a href="#" onclick="setTime(event, 23)">11:00 PM</a>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+</span>
+    </div>
+</div>
+
+<script async src="./assets/js/lib/math.min.js"></script>
+<script defer src="./assets/js/functions.js"></script>
+
+</body>
+</html>
